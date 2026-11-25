@@ -20,7 +20,7 @@ export function CtaBand({
   eyebrow?: string;
   heading: string;
   body: string;
-  cta: Cta;
+  cta?: Cta;
   note?: string;
   lookupTeaser?: boolean;
 }) {
@@ -38,7 +38,7 @@ export function CtaBand({
         </div>
 
         <div className={styles.action}>
-          {lookupTeaser && (
+          {cta && lookupTeaser && (
             <Link href={cta.href} className={styles.lookup} aria-label={`${cta.label}: find your school or trust`}>
               <span className={styles.lookupLabel}>Find your school or trust</span>
               <span className={styles.lookupField}>
@@ -50,9 +50,11 @@ export function CtaBand({
               </span>
             </Link>
           )}
-          <Button href={cta.href} variant={dark ? "signal" : "primary"} arrow>
-            {cta.label}
-          </Button>
+          {cta && (
+            <Button href={cta.href} variant={dark ? "signal" : "primary"} arrow>
+              {cta.label}
+            </Button>
+          )}
         </div>
       </div>
     </section>

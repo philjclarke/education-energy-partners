@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
-import { EnergyDayChart } from "@/components/sections/EnergyDayChart";
-import { IntroSplit } from "@/components/sections/IntroSplit";
-import { FeatureCards } from "@/components/sections/FeatureCards";
-import { FundingMatrix } from "@/components/sections/FundingMatrix";
-import { TrustPortfolio } from "@/components/sections/TrustPortfolio";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { ExpertiseEvidence } from "@/components/sections/ExpertiseEvidence";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { home } from "@/content/home";
+import { cacheLife } from "next/cache";
+import { notFound } from "next/navigation";
+import { SliceZone } from "@prismicio/react";
+import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next";
+import { createClient } from "@/prismicio";
+import { components } from "@/slices";
 
-export const metadata: Metadata = {
-  title: { absolute: `Education Energy Partners | ${home.seo.title}` },
-  description: home.seo.description,
-};
+/** Education homepage. All content comes from the Prismic "Homepage" document. */
+export default async function HomePage() {
+  const page = await getPage(await getPreviewRef());
+  return <SliceZone slices={page.data.slices} components={components} />;
+}
 
-export default function HomePage() {
-  return (
-    <>
-      <Hero {...home.hero} overlay={<EnergyDayChart />} />
-      <IntroSplit {...home.intro} />
-      <FeatureCards {...home.solutions} />
-      <FundingMatrix {...home.funding} />
-      <TrustPortfolio {...home.trusts} />
-      <ProcessSteps {...home.process} />
-      <ExpertiseEvidence {...home.expertise} />
-      <CtaBand {...home.start} lookupTeaser />
-    </>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage(await getPreviewRef());
+  return {
+    title: { absolute: page.data.meta_title ?? "Education Energy Partners" },
+    description: page.data.meta_description ?? undefined,
+    openGraph: page.data.meta_image.url ? { images: [{ url: page.data.meta_image.url }] } : undefined,
+  };
+}
+
+async function getPage(ref?: string) {
+  "use cache";
+  cacheLife("max");
+  const client = createClient();
+  const page = await client.getSingle("homepage", { ref }).catch(() => notFound());
+  cacheTagPrismicPages([page]);
+  return page;
 }

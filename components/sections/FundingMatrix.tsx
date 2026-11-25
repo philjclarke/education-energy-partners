@@ -26,7 +26,7 @@ export function FundingMatrix({
   eyebrow?: string;
   heading: string;
   body: string;
-  cta: Cta;
+  cta?: Cta;
   routes: FundingRoute[];
   footnote: string;
 }) {
@@ -39,9 +39,11 @@ export function FundingMatrix({
             {heading}
           </h2>
           <p className="lede muted">{body}</p>
-          <Button href={cta.href} variant="signal" arrow>
-            {cta.label}
-          </Button>
+          {cta && (
+            <Button href={cta.href} variant="signal" arrow>
+              {cta.label}
+            </Button>
+          )}
         </div>
 
         <div className={styles.tableWrap}>

@@ -20,14 +20,18 @@ export function TrustPortfolio({
   body,
   points,
   cta,
+  trustName,
   sites,
+  note,
 }: {
   eyebrow?: string;
   heading: string;
   body: string;
   points: string[];
-  cta: Cta;
+  cta?: Cta;
+  trustName: string;
   sites: PortfolioSite[];
+  note: string;
 }) {
   const selected = sites.filter((s) => s.selected).length;
   return (
@@ -44,15 +48,17 @@ export function TrustPortfolio({
               <li key={p}>{p}</li>
             ))}
           </ul>
-          <Button href={cta.href} variant="secondary" arrow>
-            {cta.label}
-          </Button>
+          {cta && (
+            <Button href={cta.href} variant="secondary" arrow>
+              {cta.label}
+            </Button>
+          )}
         </div>
 
         <figure className={styles.panel}>
           <div className={styles.panelHead}>
             <figcaption>
-              <strong>Example Learning Trust</strong>
+              <strong>{trustName}</strong>
               <span>
                 {selected} of {sites.length} academies selected for first review
               </span>
@@ -81,9 +87,7 @@ export function TrustPortfolio({
               ))}
             </tbody>
           </table>
-          <p className={styles.note}>
-            Example only. No roof, bill or consumption data has been verified for any site.
-          </p>
+          <p className={styles.note}>{note}</p>
         </figure>
       </div>
     </section>

@@ -19,6 +19,7 @@ export function Hero({
   secondary,
   qualifier,
   photoBrief,
+  image,
   overlay,
   aside,
 }: {
@@ -26,10 +27,12 @@ export function Hero({
   eyebrow?: string;
   heading: string;
   body: string;
-  primary: Cta;
+  primary?: Cta;
   secondary?: Cta;
   qualifier?: string;
   photoBrief?: string;
+  /** A real photograph (e.g. <PrismicNextImage>). Replaces the placeholder. */
+  image?: ReactNode;
   overlay?: ReactNode;
   aside?: ReactNode;
 }) {
@@ -44,9 +47,11 @@ export function Hero({
           </h1>
           <p className={`lede ${dark ? "muted" : ""}`}>{body}</p>
           <div className={styles.ctas}>
-            <Button href={primary.href} variant={dark ? "signal" : "primary"} arrow>
-              {primary.label}
-            </Button>
+            {primary && (
+              <Button href={primary.href} variant={dark ? "signal" : "primary"} arrow>
+                {primary.label}
+              </Button>
+            )}
             {secondary && (
               <Button href={secondary.href} variant={dark ? "ghost-light" : "secondary"}>
                 {secondary.label}
@@ -58,10 +63,17 @@ export function Hero({
 
         <div className={styles.media}>
           {aside ??
-            (photoBrief && (
-              <PhotoPlaceholder brief={photoBrief} tone={dark ? "dark" : "light"} className={styles.photo}>
+            (image ? (
+              <div className={styles.photo + " " + styles.realPhoto}>
+                {image}
                 {overlay && <div className={styles.overlay}>{overlay}</div>}
-              </PhotoPlaceholder>
+              </div>
+            ) : (
+              photoBrief && (
+                <PhotoPlaceholder brief={photoBrief} tone={dark ? "dark" : "light"} className={styles.photo}>
+                  {overlay && <div className={styles.overlay}>{overlay}</div>}
+                </PhotoPlaceholder>
+              )
             ))}
         </div>
       </div>
