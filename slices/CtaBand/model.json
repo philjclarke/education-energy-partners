@@ -1,0 +1,67 @@
+{
+  "id": "cta_band",
+  "name": "CTA Band",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "tone": {
+          "config": {
+            "default_value": "mist",
+            "label": "Background",
+            "options": [
+              "mist",
+              "navy"
+            ]
+          },
+          "type": "Select"
+        },
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy"
+          },
+          "type": "Text"
+        },
+        "note": {
+          "config": {
+            "label": "Small print (optional)"
+          },
+          "type": "Text"
+        },
+        "cta": {
+          "config": {
+            "allowText": true,
+            "label": "Button"
+          },
+          "type": "Link"
+        },
+        "show_school_search": {
+          "config": {
+            "default_value": false,
+            "label": "Show school search preview"
+          },
+          "type": "Boolean"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

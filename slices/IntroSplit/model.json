@@ -1,0 +1,54 @@
+{
+  "id": "intro_split",
+  "name": "Intro Split",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "anchor": {
+          "config": {
+            "label": "Anchor ID (optional, for #links)"
+          },
+          "type": "Text"
+        },
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "lead_heading": {
+          "config": {
+            "label": "Lead heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "lead_body": {
+          "config": {
+            "label": "Lead copy"
+          },
+          "type": "Text"
+        },
+        "support_heading": {
+          "config": {
+            "label": "Supporting heading"
+          },
+          "type": "Text"
+        },
+        "support_body": {
+          "config": {
+            "label": "Supporting copy"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

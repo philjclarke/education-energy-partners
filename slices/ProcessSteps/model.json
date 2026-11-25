@@ -1,0 +1,74 @@
+{
+  "id": "process_steps",
+  "name": "Process Steps",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "tone": {
+          "config": {
+            "default_value": "white",
+            "label": "Background",
+            "options": [
+              "white",
+              "paper"
+            ]
+          },
+          "type": "Select"
+        },
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Introduction"
+          },
+          "type": "Text"
+        },
+        "cta": {
+          "config": {
+            "allowText": true,
+            "label": "Button (optional)"
+          },
+          "type": "Link"
+        },
+        "steps": {
+          "config": {
+            "fields": {
+              "title": {
+                "config": {
+                  "label": "Step title"
+                },
+                "type": "Text"
+              },
+              "body": {
+                "config": {
+                  "label": "Step description"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Steps (in order)"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

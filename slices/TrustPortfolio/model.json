@@ -1,0 +1,102 @@
+{
+  "id": "trust_portfolio",
+  "name": "Trust Portfolio",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy"
+          },
+          "type": "Text"
+        },
+        "points": {
+          "config": {
+            "fields": {
+              "point": {
+                "config": {
+                  "label": "Point"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Key points"
+          },
+          "type": "Group"
+        },
+        "cta": {
+          "config": {
+            "allowText": true,
+            "label": "Button"
+          },
+          "type": "Link"
+        },
+        "trust_name": {
+          "config": {
+            "label": "Example trust name (illustrative)"
+          },
+          "type": "Text"
+        },
+        "sites": {
+          "config": {
+            "fields": {
+              "name": {
+                "config": {
+                  "label": "Academy"
+                },
+                "type": "Text"
+              },
+              "phase": {
+                "config": {
+                  "label": "Phase"
+                },
+                "type": "Text"
+              },
+              "status": {
+                "config": {
+                  "label": "Next step"
+                },
+                "type": "Text"
+              },
+              "selected": {
+                "config": {
+                  "default_value": true,
+                  "label": "Selected for first review"
+                },
+                "type": "Boolean"
+              }
+            },
+            "label": "Example academies (illustrative)"
+          },
+          "type": "Group"
+        },
+        "note": {
+          "config": {
+            "label": "Illustrative note (keep: no data verified)"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

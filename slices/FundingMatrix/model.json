@@ -1,0 +1,87 @@
+{
+  "id": "funding_matrix",
+  "name": "Funding Matrix",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy"
+          },
+          "type": "Text"
+        },
+        "cta": {
+          "config": {
+            "allowText": true,
+            "label": "Button"
+          },
+          "type": "Link"
+        },
+        "routes": {
+          "config": {
+            "fields": {
+              "name": {
+                "config": {
+                  "label": "Route name"
+                },
+                "type": "Text"
+              },
+              "upfront": {
+                "config": {
+                  "label": "Upfront capital"
+                },
+                "type": "Text"
+              },
+              "ownership": {
+                "config": {
+                  "label": "Equipment owned by"
+                },
+                "type": "Text"
+              },
+              "maintenance": {
+                "config": {
+                  "label": "Maintenance"
+                },
+                "type": "Text"
+              },
+              "review": {
+                "config": {
+                  "label": "What to review"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Funding routes"
+          },
+          "type": "Group"
+        },
+        "footnote": {
+          "config": {
+            "label": "Footnote (keep: terms vary, no guarantee)"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

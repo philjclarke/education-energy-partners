@@ -1,0 +1,162 @@
+{
+  "id": "hero",
+  "name": "Hero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Supporting copy"
+          },
+          "type": "Text"
+        },
+        "primary_link": {
+          "config": {
+            "allowText": true,
+            "label": "Primary button"
+          },
+          "type": "Link"
+        },
+        "secondary_link": {
+          "config": {
+            "allowText": true,
+            "label": "Secondary button"
+          },
+          "type": "Link"
+        },
+        "qualifier": {
+          "config": {
+            "label": "Qualifier (small print under the buttons)"
+          },
+          "type": "Text"
+        },
+        "photo": {
+          "config": {
+            "label": "Photo"
+          },
+          "type": "Image"
+        },
+        "photo_brief": {
+          "config": {
+            "label": "Photo brief (shown until a photo is added)"
+          },
+          "type": "Text"
+        },
+        "show_energy_chart": {
+          "config": {
+            "default_value": true,
+            "label": "Show illustrative energy chart over the photo"
+          },
+          "type": "Boolean"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "Partner diagram",
+      "docURL": "",
+      "id": "partnerDiagram",
+      "imageUrl": "",
+      "name": "Partner diagram",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Supporting copy"
+          },
+          "type": "Text"
+        },
+        "primary_link": {
+          "config": {
+            "allowText": true,
+            "label": "Primary button"
+          },
+          "type": "Link"
+        },
+        "secondary_link": {
+          "config": {
+            "allowText": true,
+            "label": "Secondary button"
+          },
+          "type": "Link"
+        },
+        "qualifier": {
+          "config": {
+            "label": "Qualifier (small print under the buttons)"
+          },
+          "type": "Text"
+        },
+        "customer": {
+          "config": {
+            "label": "Diagram: customers"
+          },
+          "type": "Text"
+        },
+        "eep_role": {
+          "config": {
+            "label": "Diagram: EEP's role"
+          },
+          "type": "Text"
+        },
+        "partners": {
+          "config": {
+            "fields": {
+              "name": {
+                "config": {
+                  "label": "Partner type"
+                },
+                "type": "Text"
+              },
+              "role": {
+                "config": {
+                  "label": "What they provide"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Diagram: partner types"
+          },
+          "type": "Group"
+        },
+        "model_note": {
+          "config": {
+            "label": "Diagram: footnote"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

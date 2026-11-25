@@ -1,0 +1,93 @@
+{
+  "id": "expertise_evidence",
+  "name": "Expertise Evidence",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy"
+          },
+          "type": "Text"
+        },
+        "link": {
+          "config": {
+            "allowText": true,
+            "label": "Text link (optional)"
+          },
+          "type": "Link"
+        },
+        "source_publisher": {
+          "config": {
+            "label": "Source: publisher"
+          },
+          "type": "Text"
+        },
+        "source_title": {
+          "config": {
+            "label": "Source: exact title"
+          },
+          "type": "Text"
+        },
+        "source_url": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Source: URL",
+            "select": "web"
+          },
+          "type": "Link"
+        },
+        "source_published": {
+          "config": {
+            "label": "Source: published"
+          },
+          "type": "Date"
+        },
+        "source_checked": {
+          "config": {
+            "label": "Source: last checked by EEP"
+          },
+          "type": "Date"
+        },
+        "source_applies_to": {
+          "config": {
+            "label": "Source: applies to"
+          },
+          "type": "Text"
+        },
+        "source_summary": {
+          "config": {
+            "label": "Source: summary"
+          },
+          "type": "Text"
+        },
+        "source_disclaimer": {
+          "config": {
+            "label": "Disclaimer"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

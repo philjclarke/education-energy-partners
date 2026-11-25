@@ -1,4 +1,13 @@
 {
   "repositoryName": "0c7c6562",
-  "routes": []
+  "routes": [
+    {
+      "type": "homepage",
+      "path": "/"
+    },
+    {
+      "type": "partner_homepage",
+      "path": "/partners"
+    }
+  ]
 }

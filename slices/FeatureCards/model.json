@@ -1,0 +1,87 @@
+{
+  "id": "feature_cards",
+  "name": "Feature Cards",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "anchor": {
+          "config": {
+            "label": "Anchor ID (optional, for #links)"
+          },
+          "type": "Text"
+        },
+        "tone": {
+          "config": {
+            "default_value": "paper",
+            "label": "Background",
+            "options": [
+              "paper",
+              "white",
+              "navy"
+            ]
+          },
+          "type": "Select"
+        },
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Introduction"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "kicker": {
+                "config": {
+                  "label": "Kicker (small label above the title)"
+                },
+                "type": "Text"
+              },
+              "title": {
+                "config": {
+                  "label": "Title"
+                },
+                "type": "Text"
+              },
+              "body": {
+                "config": {
+                  "label": "Copy"
+                },
+                "type": "Text"
+              },
+              "link": {
+                "config": {
+                  "allowText": true,
+                  "label": "Link (optional)"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Cards"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
