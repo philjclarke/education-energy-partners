@@ -1,0 +1,170 @@
+{
+  "format": "page",
+  "id": "article",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "slices": {
+        "config": {
+          "choices": {
+            "cta_band": {
+              "type": "SharedSlice"
+            }
+          }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
+      },
+      "title": {
+        "config": {
+          "label": "Title",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "excerpt": {
+        "config": {
+          "label": "Excerpt (cards and article intro)"
+        },
+        "type": "Text"
+      },
+      "published_date": {
+        "config": {
+          "label": "Published"
+        },
+        "type": "Date"
+      },
+      "reviewed_date": {
+        "config": {
+          "label": "Last reviewed"
+        },
+        "type": "Date"
+      },
+      "author": {
+        "config": {
+          "label": "Byline (default: EEP Editorial Team)"
+        },
+        "type": "Text"
+      },
+      "featured": {
+        "config": {
+          "default_value": false,
+          "label": "Feature on the Insights page"
+        },
+        "type": "Boolean"
+      },
+      "body": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Body",
+          "multi": "heading2,heading3,paragraph,strong,em,hyperlink,list-item,o-list-item"
+        },
+        "type": "StructuredText"
+      },
+      "sources": {
+        "config": {
+          "fields": {
+            "publisher": {
+              "config": {
+                "label": "Publisher"
+              },
+              "type": "Text"
+            },
+            "title": {
+              "config": {
+                "label": "Title"
+              },
+              "type": "Text"
+            },
+            "url": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "URL"
+              },
+              "type": "Link"
+            },
+            "checked": {
+              "config": {
+                "label": "Last checked"
+              },
+              "type": "Date"
+            }
+          },
+          "label": "Sources and further reading"
+        },
+        "type": "Group"
+      },
+      "category": {
+        "config": {
+          "customtypes": [
+            {
+              "fields": [
+                "name"
+              ],
+              "id": "category"
+            }
+          ],
+          "label": "Category",
+          "select": "document"
+        },
+        "type": "Link"
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    },
+    "Editorial": {
+      "visual_brief": {
+        "config": {
+          "label": "Illustration brief (not shown on the site)"
+        },
+        "type": "Text"
+      },
+      "content_owner": {
+        "config": {
+          "label": "Content owner"
+        },
+        "type": "Text"
+      },
+      "next_review": {
+        "config": {
+          "label": "Next review due"
+        },
+        "type": "Date"
+      }
+    }
+  },
+  "label": "Article",
+  "repeatable": true,
+  "status": true
+}

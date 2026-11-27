@@ -1,0 +1,148 @@
+{
+  "id": "contact_form",
+  "name": "Contact Form",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy beside the form"
+          },
+          "type": "Text"
+        },
+        "submit_label": {
+          "config": {
+            "label": "Button label"
+          },
+          "type": "Text"
+        },
+        "privacy_note": {
+          "config": {
+            "label": "Privacy note under the form"
+          },
+          "type": "Text"
+        },
+        "success_message": {
+          "config": {
+            "label": "Message after sending"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "Partner enquiry",
+      "docURL": "",
+      "id": "partner",
+      "imageUrl": "",
+      "name": "Partner enquiry",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy beside the form"
+          },
+          "type": "Text"
+        },
+        "submit_label": {
+          "config": {
+            "label": "Button label"
+          },
+          "type": "Text"
+        },
+        "privacy_note": {
+          "config": {
+            "label": "Privacy note under the form"
+          },
+          "type": "Text"
+        },
+        "success_message": {
+          "config": {
+            "label": "Message after sending"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "Alerts signup",
+      "docURL": "",
+      "id": "alerts",
+      "imageUrl": "",
+      "name": "Alerts signup",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy beside the form"
+          },
+          "type": "Text"
+        },
+        "submit_label": {
+          "config": {
+            "label": "Button label"
+          },
+          "type": "Text"
+        },
+        "privacy_note": {
+          "config": {
+            "label": "Privacy note under the form"
+          },
+          "type": "Text"
+        },
+        "success_message": {
+          "config": {
+            "label": "Message after sending"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

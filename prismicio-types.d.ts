@@ -46,7 +46,325 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type HomepageDocumentDataSlicesSlice = HeroSlice | IntroSplitSlice | FeatureCardsSlice | FundingMatrixSlice | TrustPortfolioSlice | ProcessStepsSlice | ExpertiseEvidenceSlice | CtaBandSlice
+type ArticleDocumentDataSlicesSlice = CtaBandSlice
+
+/**
+ * Item in *Article → Sources and further reading*
+ */
+export interface ArticleDocumentDataSourcesItem {
+	/**
+	 * Publisher field in *Article → Sources and further reading*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.sources[].publisher
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	publisher: prismic.KeyTextField;
+	
+	/**
+	 * Title field in *Article → Sources and further reading*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.sources[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * URL field in *Article → Sources and further reading*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.sources[].url
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Last checked field in *Article → Sources and further reading*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.sources[].checked
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	checked: prismic.DateField;
+}
+
+/**
+ * Content for Article documents
+ */
+interface ArticleDocumentData {
+	/**
+	 * Slice Zone field in *Article*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<ArticleDocumentDataSlicesSlice>;
+	
+	/**
+	 * Title field in *Article*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Excerpt (cards and article intro) field in *Article*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.excerpt
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	excerpt: prismic.KeyTextField;
+	
+	/**
+	 * Published field in *Article*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.published_date
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	published_date: prismic.DateField;
+	
+	/**
+	 * Last reviewed field in *Article*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.reviewed_date
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	reviewed_date: prismic.DateField;
+	
+	/**
+	 * Byline (default: EEP Editorial Team) field in *Article*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.author
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	author: prismic.KeyTextField;
+	
+	/**
+	 * Feature on the Insights page field in *Article*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: article.featured
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	featured: prismic.BooleanField;
+	
+	/**
+	 * Body field in *Article*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.body
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	body: prismic.RichTextField;
+	
+	/**
+	 * Sources and further reading field in *Article*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.sources[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	sources: prismic.GroupField<Simplify<ArticleDocumentDataSourcesItem>>;
+	
+	/**
+	 * Category field in *Article*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.category
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	category: ContentRelationshipFieldWithData<[{"fields":["name"],"id":"category"}]>;/**
+	 * Meta Title field in *Article*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: article.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Article*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: article.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Article*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;/**
+	 * Illustration brief (not shown on the site) field in *Article*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.visual_brief
+	 * - **Tab**: Editorial
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	visual_brief: prismic.KeyTextField;
+	
+	/**
+	 * Content owner field in *Article*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.content_owner
+	 * - **Tab**: Editorial
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	content_owner: prismic.KeyTextField;
+	
+	/**
+	 * Next review due field in *Article*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article.next_review
+	 * - **Tab**: Editorial
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	next_review: prismic.DateField;
+}
+
+/**
+ * Article document from Prismic
+ *
+ * - **API ID**: `article`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ArticleDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ArticleDocumentData>, "article", Lang>;
+
+type CategoryDocumentDataSlicesSlice = CtaBandSlice | FeatureCardsSlice | ArticleListSlice
+
+/**
+ * Content for Article Category documents
+ */
+interface CategoryDocumentData {
+	/**
+	 * Slice Zone field in *Article Category*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: category.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<CategoryDocumentDataSlicesSlice>;
+	
+	/**
+	 * Name field in *Article Category*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: category.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	name: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Article Category*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: category.description
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;/**
+	 * Meta Title field in *Article Category*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: category.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Article Category*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: category.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Article Category*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: category.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Article Category document from Prismic
+ *
+ * - **API ID**: `category`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CategoryDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoryDocumentData>, "category", Lang>;
+
+type HomepageDocumentDataSlicesSlice = HeroSlice | IntroSplitSlice | FeatureCardsSlice | FundingMatrixSlice | TrustPortfolioSlice | ProcessStepsSlice | ExpertiseEvidenceSlice | CtaBandSlice | RichTextSlice | ContactFormSlice | EnergyFlowSlice | ArticleListSlice
 
 /**
  * Content for Homepage documents
@@ -106,7 +424,78 @@ interface HomepageDocumentData {
  */
 export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
 
-type PartnerHomepageDocumentDataSlicesSlice = HeroSlice | IntroSplitSlice | FeatureCardsSlice | FundingMatrixSlice | TrustPortfolioSlice | ProcessStepsSlice | ExpertiseEvidenceSlice | CtaBandSlice
+type PageDocumentDataSlicesSlice = HeroSlice | IntroSplitSlice | FeatureCardsSlice | FundingMatrixSlice | TrustPortfolioSlice | ProcessStepsSlice | ExpertiseEvidenceSlice | CtaBandSlice | RichTextSlice | ContactFormSlice | EnergyFlowSlice | ArticleListSlice
+
+/**
+ * Content for Page documents
+ */
+interface PageDocumentData {
+	/**
+	 * Slice Zone field in *Page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<PageDocumentDataSlicesSlice>;
+	
+	/**
+	 * Parent page (sets the URL, e.g. Solutions → /solutions/solar) field in *Page*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.parent
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	parent: prismic.ContentRelationshipField<"page">;/**
+	 * Meta Title field in *Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: page.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: page.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Page*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Page document from Prismic
+ *
+ * - **API ID**: `page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
+
+type PartnerHomepageDocumentDataSlicesSlice = HeroSlice | IntroSplitSlice | FeatureCardsSlice | FundingMatrixSlice | TrustPortfolioSlice | ProcessStepsSlice | ExpertiseEvidenceSlice | CtaBandSlice | RichTextSlice | ContactFormSlice | EnergyFlowSlice | ArticleListSlice
 
 /**
  * Content for Partner Homepage documents
@@ -166,7 +555,392 @@ interface PartnerHomepageDocumentData {
  */
 export type PartnerHomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<PartnerHomepageDocumentData>, "partner_homepage", Lang>;
 
-export type AllDocumentTypes = HomepageDocument | PartnerHomepageDocument;
+type PartnerPageDocumentDataSlicesSlice = HeroSlice | IntroSplitSlice | FeatureCardsSlice | FundingMatrixSlice | TrustPortfolioSlice | ProcessStepsSlice | ExpertiseEvidenceSlice | CtaBandSlice | RichTextSlice | ContactFormSlice | EnergyFlowSlice | ArticleListSlice
+
+/**
+ * Content for Partner Page documents
+ */
+interface PartnerPageDocumentData {
+	/**
+	 * Slice Zone field in *Partner Page*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: partner_page.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<PartnerPageDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Partner Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: partner_page.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Partner Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: partner_page.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Partner Page*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: partner_page.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Partner Page document from Prismic
+ *
+ * - **API ID**: `partner_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PartnerPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PartnerPageDocumentData>, "partner_page", Lang>;
+
+export type AllDocumentTypes = ArticleDocument | CategoryDocument | HomepageDocument | PageDocument | PartnerHomepageDocument | PartnerPageDocument;
+
+/**
+ * Primary content in *Article List → Default → Primary*
+ */
+export interface ArticleListSliceDefaultPrimary {
+	/**
+	 * Eyebrow field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article_list.default.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article_list.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Introduction field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article_list.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Show search and category filters field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: true
+	 * - **API ID Path**: article_list.default.primary.show_filters
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	show_filters: prismic.BooleanField;
+	
+	/**
+	 * Only this category (optional) field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article_list.default.primary.category
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	category: prismic.ContentRelationshipField<"category">;
+	
+	/**
+	 * Maximum articles (blank = all) field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article_list.default.primary.limit
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	limit: prismic.NumberField;
+}
+
+/**
+ * Default variation for Article List Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleListSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ArticleListSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Article List*
+ */
+type ArticleListSliceVariation = ArticleListSliceDefault
+
+/**
+ * Article List Shared Slice
+ *
+ * - **API ID**: `article_list`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleListSlice = prismic.SharedSlice<"article_list", ArticleListSliceVariation>;
+
+/**
+ * Primary content in *Contact Form → Default → Primary*
+ */
+export interface ContactFormSliceDefaultPrimary {
+	/**
+	 * Eyebrow field in *Contact Form → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.default.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Contact Form → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Copy beside the form field in *Contact Form → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.default.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	body: prismic.KeyTextField;
+	
+	/**
+	 * Button label field in *Contact Form → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.default.primary.submit_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	submit_label: prismic.KeyTextField;
+	
+	/**
+	 * Privacy note under the form field in *Contact Form → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.default.primary.privacy_note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	privacy_note: prismic.KeyTextField;
+	
+	/**
+	 * Message after sending field in *Contact Form → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.default.primary.success_message
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	success_message: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Contact Form Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactFormSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ContactFormSliceDefaultPrimary>, never>;
+
+/**
+ * Primary content in *Contact Form → Partner enquiry → Primary*
+ */
+export interface ContactFormSlicePartnerPrimary {
+	/**
+	 * Eyebrow field in *Contact Form → Partner enquiry → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.partner.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Contact Form → Partner enquiry → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.partner.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Copy beside the form field in *Contact Form → Partner enquiry → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.partner.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	body: prismic.KeyTextField;
+	
+	/**
+	 * Button label field in *Contact Form → Partner enquiry → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.partner.primary.submit_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	submit_label: prismic.KeyTextField;
+	
+	/**
+	 * Privacy note under the form field in *Contact Form → Partner enquiry → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.partner.primary.privacy_note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	privacy_note: prismic.KeyTextField;
+	
+	/**
+	 * Message after sending field in *Contact Form → Partner enquiry → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.partner.primary.success_message
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	success_message: prismic.KeyTextField;
+}
+
+/**
+ * Partner enquiry variation for Contact Form Slice
+ *
+ * - **API ID**: `partner`
+ * - **Description**: Partner enquiry
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactFormSlicePartner = prismic.SharedSliceVariation<"partner", Simplify<ContactFormSlicePartnerPrimary>, never>;
+
+/**
+ * Primary content in *Contact Form → Alerts signup → Primary*
+ */
+export interface ContactFormSliceAlertsPrimary {
+	/**
+	 * Eyebrow field in *Contact Form → Alerts signup → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.alerts.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Contact Form → Alerts signup → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.alerts.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Copy beside the form field in *Contact Form → Alerts signup → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.alerts.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	body: prismic.KeyTextField;
+	
+	/**
+	 * Button label field in *Contact Form → Alerts signup → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.alerts.primary.submit_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	submit_label: prismic.KeyTextField;
+	
+	/**
+	 * Privacy note under the form field in *Contact Form → Alerts signup → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.alerts.primary.privacy_note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	privacy_note: prismic.KeyTextField;
+	
+	/**
+	 * Message after sending field in *Contact Form → Alerts signup → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact_form.alerts.primary.success_message
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	success_message: prismic.KeyTextField;
+}
+
+/**
+ * Alerts signup variation for Contact Form Slice
+ *
+ * - **API ID**: `alerts`
+ * - **Description**: Alerts signup
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactFormSliceAlerts = prismic.SharedSliceVariation<"alerts", Simplify<ContactFormSliceAlertsPrimary>, never>;
+
+/**
+ * Slice variation for *Contact Form*
+ */
+type ContactFormSliceVariation = ContactFormSliceDefault | ContactFormSlicePartner | ContactFormSliceAlerts
+
+/**
+ * Contact Form Shared Slice
+ *
+ * - **API ID**: `contact_form`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactFormSlice = prismic.SharedSlice<"contact_form", ContactFormSliceVariation>;
 
 /**
  * Primary content in *CTA Band → Default → Primary*
@@ -267,6 +1041,74 @@ type CtaBandSliceVariation = CtaBandSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type CtaBandSlice = prismic.SharedSlice<"cta_band", CtaBandSliceVariation>;
+
+/**
+ * Primary content in *Energy Flow → Default → Primary*
+ */
+export interface EnergyFlowSliceDefaultPrimary {
+	/**
+	 * Eyebrow field in *Energy Flow → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: energy_flow.default.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Energy Flow → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: energy_flow.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Introduction field in *Energy Flow → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: energy_flow.default.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	body: prismic.KeyTextField;
+	
+	/**
+	 * Footnote field in *Energy Flow → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: energy_flow.default.primary.note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Energy Flow Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnergyFlowSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EnergyFlowSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Energy Flow*
+ */
+type EnergyFlowSliceVariation = EnergyFlowSliceDefault
+
+/**
+ * Energy Flow Shared Slice
+ *
+ * - **API ID**: `energy_flow`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnergyFlowSlice = prismic.SharedSlice<"energy_flow", EnergyFlowSliceVariation>;
 
 /**
  * Primary content in *Expertise Evidence → Default → Primary*
@@ -459,6 +1301,17 @@ export interface FeatureCardsSliceDefaultPrimaryItemsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Mark this card as illustrative field in *Feature Cards → Default → Primary → Cards*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: feature_cards.default.primary.items[].illustrative
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	illustrative: prismic.BooleanField;
 }
 
 /**
@@ -938,9 +1791,93 @@ export interface HeroSlicePartnerDiagramPrimary {
 export type HeroSlicePartnerDiagram = prismic.SharedSliceVariation<"partnerDiagram", Simplify<HeroSlicePartnerDiagramPrimary>, never>;
 
 /**
+ * Primary content in *Hero → Text only → Primary*
+ */
+export interface HeroSliceTextOnlyPrimary {
+	/**
+	 * Eyebrow field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Supporting copy field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	body: prismic.KeyTextField;
+	
+	/**
+	 * Qualifier (small print under the buttons) field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.qualifier
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	qualifier: prismic.KeyTextField;
+	
+	/**
+	 * Badge (e.g. Policy checked: 22 November 2026) field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.badge
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	badge: prismic.KeyTextField;
+	
+	/**
+	 * Primary button field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.primary_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	primary_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Secondary button field in *Hero → Text only → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.textOnly.primary.secondary_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	secondary_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Text only variation for Hero Slice
+ *
+ * - **API ID**: `textOnly`
+ * - **Description**: Text only
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HeroSliceTextOnly = prismic.SharedSliceVariation<"textOnly", Simplify<HeroSliceTextOnlyPrimary>, never>;
+
+/**
  * Slice variation for *Hero*
  */
-type HeroSliceVariation = HeroSliceDefault | HeroSlicePartnerDiagram
+type HeroSliceVariation = HeroSliceDefault | HeroSlicePartnerDiagram | HeroSliceTextOnly
 
 /**
  * Hero Shared Slice
@@ -1154,6 +2091,74 @@ type ProcessStepsSliceVariation = ProcessStepsSliceDefault
 export type ProcessStepsSlice = prismic.SharedSlice<"process_steps", ProcessStepsSliceVariation>;
 
 /**
+ * Primary content in *Rich Text → Default → Primary*
+ */
+export interface RichTextSliceDefaultPrimary {
+	/**
+	 * Eyebrow field in *Rich Text → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: rich_text.default.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading (optional) field in *Rich Text → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: rich_text.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Body field in *Rich Text → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: rich_text.default.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	body: prismic.RichTextField;
+	
+	/**
+	 * Status note (e.g. Draft pending legal review) field in *Rich Text → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: rich_text.default.primary.note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Rich Text Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type RichTextSliceDefault = prismic.SharedSliceVariation<"default", Simplify<RichTextSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Rich Text*
+ */
+type RichTextSliceVariation = RichTextSliceDefault
+
+/**
+ * Rich Text Shared Slice
+ *
+ * - **API ID**: `rich_text`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type RichTextSlice = prismic.SharedSlice<"rich_text", RichTextSliceVariation>;
+
+/**
  * Item in *Trust Portfolio → Default → Primary → Key points*
  */
 export interface TrustPortfolioSliceDefaultPrimaryPointsItem {
@@ -1337,17 +2342,46 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
+			ArticleDocument,
+			ArticleDocumentData,
+			ArticleDocumentDataSlicesSlice,
+			ArticleDocumentDataSourcesItem,
+			CategoryDocument,
+			CategoryDocumentData,
+			CategoryDocumentDataSlicesSlice,
 			HomepageDocument,
 			HomepageDocumentData,
 			HomepageDocumentDataSlicesSlice,
+			PageDocument,
+			PageDocumentData,
+			PageDocumentDataSlicesSlice,
 			PartnerHomepageDocument,
 			PartnerHomepageDocumentData,
 			PartnerHomepageDocumentDataSlicesSlice,
+			PartnerPageDocument,
+			PartnerPageDocumentData,
+			PartnerPageDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			ArticleListSlice,
+			ArticleListSliceDefaultPrimary,
+			ArticleListSliceVariation,
+			ArticleListSliceDefault,
+			ContactFormSlice,
+			ContactFormSliceDefaultPrimary,
+			ContactFormSlicePartnerPrimary,
+			ContactFormSliceAlertsPrimary,
+			ContactFormSliceVariation,
+			ContactFormSliceDefault,
+			ContactFormSlicePartner,
+			ContactFormSliceAlerts,
 			CtaBandSlice,
 			CtaBandSliceDefaultPrimary,
 			CtaBandSliceVariation,
 			CtaBandSliceDefault,
+			EnergyFlowSlice,
+			EnergyFlowSliceDefaultPrimary,
+			EnergyFlowSliceVariation,
+			EnergyFlowSliceDefault,
 			ExpertiseEvidenceSlice,
 			ExpertiseEvidenceSliceDefaultPrimary,
 			ExpertiseEvidenceSliceVariation,
@@ -1366,9 +2400,11 @@ declare module "@prismicio/client" {
 			HeroSliceDefaultPrimary,
 			HeroSlicePartnerDiagramPrimaryPartnersItem,
 			HeroSlicePartnerDiagramPrimary,
+			HeroSliceTextOnlyPrimary,
 			HeroSliceVariation,
 			HeroSliceDefault,
 			HeroSlicePartnerDiagram,
+			HeroSliceTextOnly,
 			IntroSplitSlice,
 			IntroSplitSliceDefaultPrimary,
 			IntroSplitSliceVariation,
@@ -1378,6 +2414,10 @@ declare module "@prismicio/client" {
 			ProcessStepsSliceDefaultPrimary,
 			ProcessStepsSliceVariation,
 			ProcessStepsSliceDefault,
+			RichTextSlice,
+			RichTextSliceDefaultPrimary,
+			RichTextSliceVariation,
+			RichTextSliceDefault,
 			TrustPortfolioSlice,
 			TrustPortfolioSliceDefaultPrimaryPointsItem,
 			TrustPortfolioSliceDefaultPrimarySitesItem,

@@ -157,6 +157,63 @@
         }
       },
       "version": ""
+    },
+    {
+      "description": "Text only",
+      "docURL": "",
+      "id": "textOnly",
+      "imageUrl": "",
+      "name": "Text only",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Supporting copy"
+          },
+          "type": "Text"
+        },
+        "qualifier": {
+          "config": {
+            "label": "Qualifier (small print under the buttons)"
+          },
+          "type": "Text"
+        },
+        "badge": {
+          "config": {
+            "label": "Badge (e.g. Policy checked: 22 November 2026)"
+          },
+          "type": "Text"
+        },
+        "primary_link": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Primary button"
+          },
+          "type": "Link"
+        },
+        "secondary_link": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Secondary button"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
     }
   ]
 }

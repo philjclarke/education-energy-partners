@@ -29,6 +29,18 @@
             },
             "cta_band": {
               "type": "SharedSlice"
+            },
+            "rich_text": {
+              "type": "SharedSlice"
+            },
+            "contact_form": {
+              "type": "SharedSlice"
+            },
+            "energy_flow": {
+              "type": "SharedSlice"
+            },
+            "article_list": {
+              "type": "SharedSlice"
             }
           }
         },

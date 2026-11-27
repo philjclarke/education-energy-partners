@@ -74,6 +74,13 @@
                   "label": "Link (optional)"
                 },
                 "type": "Link"
+              },
+              "illustrative": {
+                "config": {
+                  "default_value": false,
+                  "label": "Mark this card as illustrative"
+                },
+                "type": "Boolean"
               }
             },
             "label": "Cards"

@@ -1,0 +1,42 @@
+{
+  "id": "energy_flow",
+  "name": "Energy Flow",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Introduction"
+          },
+          "type": "Text"
+        },
+        "note": {
+          "config": {
+            "label": "Footnote"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

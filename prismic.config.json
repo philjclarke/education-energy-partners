@@ -1,13 +1,11 @@
 {
   "repositoryName": "0c7c6562",
   "routes": [
-    {
-      "type": "homepage",
-      "path": "/"
-    },
-    {
-      "type": "partner_homepage",
-      "path": "/partners"
-    }
+    { "type": "homepage", "path": "/" },
+    { "type": "page", "path": "/:parent?/:uid", "resolvers": { "parent": "parent" } },
+    { "type": "partner_homepage", "path": "/partners" },
+    { "type": "partner_page", "path": "/partners/:uid" },
+    { "type": "article", "path": "/insights/:uid" },
+    { "type": "category", "path": "/insights/category/:uid" }
   ]
 }

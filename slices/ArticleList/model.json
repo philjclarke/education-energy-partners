@@ -1,0 +1,60 @@
+{
+  "id": "article_list",
+  "name": "Article List",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Introduction"
+          },
+          "type": "Text"
+        },
+        "show_filters": {
+          "config": {
+            "default_value": true,
+            "label": "Show search and category filters"
+          },
+          "type": "Boolean"
+        },
+        "category": {
+          "config": {
+            "customtypes": [
+              "category"
+            ],
+            "label": "Only this category (optional)",
+            "select": "document"
+          },
+          "type": "Link"
+        },
+        "limit": {
+          "config": {
+            "label": "Maximum articles (blank = all)",
+            "min": 1
+          },
+          "type": "Number"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
