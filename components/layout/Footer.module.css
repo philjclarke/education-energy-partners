@@ -1,5 +1,7 @@
 .footer {
   padding-block: 4.5rem 2rem;
+  /* Separates the footer from a navy section directly above it */
+  border-top: 1px solid var(--navy-rule);
 }
 
 .top {

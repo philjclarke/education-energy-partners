@@ -12,8 +12,9 @@ import { components } from "@/slices";
  * UTM attribution is captured on the partner contact form (built with the forms step).
  */
 export default async function PartnersPage() {
-  const page = await getPage(await getPreviewRef());
-  return <SliceZone slices={page.data.slices} components={components} />;
+  const previewRef = await getPreviewRef();
+  const page = await getPage(previewRef);
+  return <SliceZone slices={page.data.slices} components={components} context={{ section: "partner", previewRef }} />;
 }
 
 export async function generateMetadata(): Promise<Metadata> {

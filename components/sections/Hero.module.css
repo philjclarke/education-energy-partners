@@ -96,3 +96,37 @@
     min-height: 420px;
   }
 }
+
+/* Text-only hero: inner pages without a photograph */
+.textOnly {
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  border-bottom: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--green), var(--green)) left bottom / clamp(120px, 18vw, 240px) 4px no-repeat,
+    var(--paper);
+}
+
+.textOnly:global(.on-navy) {
+  border-bottom-color: var(--navy-rule);
+  background:
+    linear-gradient(var(--signal), var(--signal)) left bottom / clamp(120px, 18vw, 240px) 4px no-repeat,
+    var(--navy);
+}
+
+.textOnly .copy {
+  max-width: 62rem;
+}
+
+.textOnly .copy h1 {
+  max-width: 22ch;
+}
+
+.textOnly .copy :global(.lede) {
+  max-width: 60ch;
+}
+
+/* Long headings (e.g. two-sentence partner headlines) get a wider measure */
+.copy h1.long {
+  max-width: 19ch;
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.1rem);
+}

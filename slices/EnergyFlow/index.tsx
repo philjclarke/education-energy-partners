@@ -1,26 +1,23 @@
-import { FC } from "react";
-import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import type { Content } from "@prismicio/client";
+import type { SliceComponentProps } from "@prismicio/react";
+import { EnergyFlow as EnergyFlowSection } from "@/components/sections/EnergyFlow";
+import { heading, opt } from "@/lib/prismic-helpers";
 
-/**
- * Props for `EnergyFlow`.
- */
 export type EnergyFlowProps = SliceComponentProps<Content.EnergyFlowSlice>;
 
-/**
- * Component for "Energy Flow" Slices.
- */
-const EnergyFlow: FC<EnergyFlowProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
-};
+const DEFAULT_NOTE =
+  "Illustrative only. Most conventional battery systems do not provide power during an outage without additional backup and islanding capability.";
 
-export default EnergyFlow
+export default function EnergyFlow({ slice }: EnergyFlowProps) {
+  const p = slice.primary;
+  return (
+    <div data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+      <EnergyFlowSection
+        eyebrow={opt(p.eyebrow)}
+        heading={heading(p.heading) || "How energy flows"}
+        body={opt(p.body)}
+        note={opt(p.note) ?? DEFAULT_NOTE}
+      />
+    </div>
+  );
+}

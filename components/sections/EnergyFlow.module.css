@@ -1,0 +1,221 @@
+.section {
+  background: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.step {
+  display: grid;
+  gap: 0.15rem;
+  min-height: 64px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  text-align: left;
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.step + .step {
+  border-left: 1px solid var(--rule);
+}
+
+.step[aria-pressed="true"] {
+  background: var(--green-tint);
+  border-bottom-color: var(--green);
+}
+
+.step:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+.stepLabel {
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.stepTime {
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.state {
+  min-height: 4.8em;
+  line-height: 1.6;
+}
+
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+}
+
+.figHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.caption {
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+}
+
+.svg text {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 17px;
+  text-anchor: middle;
+}
+
+.track {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.flow {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 2 14;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.on .flow {
+  opacity: 1;
+  animation: flow 0.9s linear infinite;
+}
+
+.on .track {
+  stroke: var(--green-tint);
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.node rect,
+.nodeOn rect {
+  fill: var(--white);
+  stroke: var(--rule);
+  stroke-width: 1.5;
+  transition: fill var(--dur) var(--ease), stroke var(--dur) var(--ease);
+}
+
+.node text {
+  fill: var(--slate);
+}
+
+.nodeOn rect {
+  fill: var(--green-tint);
+  stroke: var(--green);
+}
+
+.nodeOn text {
+  fill: var(--navy);
+}
+
+.school rect {
+  fill: var(--navy);
+}
+
+.school text {
+  fill: var(--paper);
+  font-size: 22px;
+}
+
+.school .schoolKicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--signal);
+}
+
+.schoolLine {
+  stroke: var(--signal);
+  stroke-width: 4;
+}
+
+.note {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Keep diagram labels legible when the SVG is scaled down */
+  .svg text {
+    font-size: 25px;
+  }
+
+  .school text {
+    font-size: 28px;
+  }
+
+  .school .schoolKicker {
+    font-size: 14px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step:nth-child(3) {
+    border-left: 0;
+  }
+
+  .step:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .on .flow {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

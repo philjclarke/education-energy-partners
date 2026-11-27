@@ -1,0 +1,43 @@
+.wrap {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.prose {
+  max-width: 68ch;
+  font-size: 1.075rem;
+  line-height: 1.7;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2 {
+  margin-top: 1.8em;
+  font-stretch: var(--wide);
+  font-weight: 650;
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.prose h3 {
+  margin-top: 1.5em;
+  font-weight: 650;
+  font-size: var(--step-1);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}

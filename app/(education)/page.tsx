@@ -8,8 +8,9 @@ import { components } from "@/slices";
 
 /** Education homepage. All content comes from the Prismic "Homepage" document. */
 export default async function HomePage() {
-  const page = await getPage(await getPreviewRef());
-  return <SliceZone slices={page.data.slices} components={components} />;
+  const previewRef = await getPreviewRef();
+  const page = await getPage(previewRef);
+  return <SliceZone slices={page.data.slices} components={components} context={{ section: "education", previewRef }} />;
 }
 
 export async function generateMetadata(): Promise<Metadata> {

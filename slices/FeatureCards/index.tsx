@@ -22,6 +22,7 @@ export default function FeatureCards({ slice }: FeatureCardsProps) {
             title: item.title ?? "",
             body: item.body ?? "",
             link,
+            illustrative: Boolean(item.illustrative),
           };
         })}
       />
