@@ -1,17 +1,18 @@
 /**
- * EEP logo: PLACEHOLDER ARTWORK from the brand first pass.
- * The owner is redrawing the final logo. When it arrives, replace the
- * <Monogram> SVG below; every header, footer and report uses this file.
+ * EEP logo, from the owner's artwork (_reference/_brand/eep-logo.svg).
+ * Every header, footer and report uses this file.
+ *
+ * Tones:
+ * - dark (light backgrounds): green first E, navy EP, as drawn
+ * - light (navy backgrounds): signal-green first E, paper EP, for contrast
  */
 import styles from "./Logo.module.css";
 
 type Tone = "dark" | "light";
 
-const tones: Record<Tone, { letters: string; line: string }> = {
-  // Navy letters for light backgrounds
-  dark: { letters: "var(--navy)", line: "var(--green)" },
-  // Paper letters for navy backgrounds
-  light: { letters: "var(--paper)", line: "var(--signal)" },
+const tones: Record<Tone, { first: string; rest: string }> = {
+  dark: { first: "var(--logo-green)", rest: "var(--navy)" },
+  light: { first: "var(--signal)", rest: "var(--paper)" },
 };
 
 export function Monogram({
@@ -26,27 +27,21 @@ export function Monogram({
   const c = tones[tone];
   return (
     <svg
-      viewBox="0 0 184 80"
+      viewBox="0 0 123.988 41.22"
       className={className}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
       focusable="false"
     >
-      <g style={{ fill: c.letters }}>
-        <rect x="0" y="0" width="14" height="80" />
-        <rect x="0" y="0" width="50" height="14" />
-        <rect x="0" y="66" width="50" height="14" />
-        <rect x="64" y="0" width="14" height="80" />
-        <rect x="64" y="0" width="50" height="14" />
-        <rect x="64" y="66" width="50" height="14" />
-        <rect x="128" y="0" width="14" height="80" />
-        <path
-          fillRule="evenodd"
-          d="M128 0H160A23.5 23.5 0 0 1 160 47H128Z M142 14H160A9.5 9.5 0 0 1 160 33H142Z"
-        />
+      <path
+        style={{ fill: c.first }}
+        d="M0,41.22V0h40.8v8.4H10.74v7.74h27.12v8.22H10.74v8.46h30.48l-8.307,8.4H0Z"
+      />
+      <g style={{ fill: c.rest }}>
+        <path d="M40.539,41.22V0h40.801l-8.315,8.4h-21.746v7.74h27.121v8.22h-27.121v8.46h30.481v8.4H40.539Z" />
+        <path d="M82.618,41.22V8.34h-8.288S82.618,0,82.618,0h28.051q4.199,0,7.169,1.71t4.561,4.74,1.589,7.11q0,4.2-1.65,7.26-1.65,3.06-4.68,4.77-3.03,1.71-7.23,1.71h-17.07v13.92H82.618ZM93.358,19.02h14.55q2.521,0,3.84-1.41,1.319-1.409,1.32-3.93,0-1.8-.57-2.94-.57-1.139-1.71-1.77-1.14-.63-2.88-.63h-14.55V19.02Z" />
       </g>
-      <rect x="0" y="33" width="160" height="14" style={{ fill: c.line }} />
     </svg>
   );
 }

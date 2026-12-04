@@ -11,6 +11,8 @@
   --green: #14775d;
   --green-hover: #0f6650;
   --green-tint: #e1f0ea;
+  /* Exact green from the EEP logo artwork (first E) */
+  --logo-green: #2d775d;
   --signal: #5ccb9f;
   --signal-hover: #7ad8b3;
   --paper: #f6f8f6;

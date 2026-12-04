@@ -43,8 +43,24 @@
   font-size: 1.15rem;
 }
 
-@media (max-width: 380px) {
+/* Small phones: keep logo + menu button within the width */
+@media (max-width: 440px) {
+  .logo {
+    gap: 0.55rem;
+  }
+
+  .mark,
+  .divider {
+    height: 21px;
+  }
+
   .wordmark {
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .wordmark {
+    font-size: 0.82rem;
   }
 }
