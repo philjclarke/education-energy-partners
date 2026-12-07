@@ -1,0 +1,363 @@
+.page {
+  max-width: calc(920px + var(--gutter) + var(--gutter-r));
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+}
+
+.empty {
+  gap: 1.25rem;
+}
+
+.head {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 6px solid var(--green);
+}
+
+.title {
+  font-size: var(--step-3);
+  line-height: 1.1;
+}
+
+.printBrand {
+  display: none;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+}
+
+.meta dt,
+.facts dt {
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.meta dd,
+.facts dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.caveat {
+  max-width: 68ch;
+  color: var(--slate);
+}
+
+.sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+.hint {
+  flex-basis: 100%;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.block {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.panel,
+.cardItem,
+.route {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.panelTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-stretch: var(--narrow);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--slate);
+}
+
+.facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.small {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.tableWrap {
+  display: grid;
+  gap: 0.6rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table caption {
+  padding-bottom: 0.6rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--rule);
+}
+
+.table thead th {
+  border-top: 0;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.chips li {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--green-tint);
+  border-radius: var(--radius);
+}
+
+.cards,
+.routes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cardItem {
+  border-top: 6px solid var(--green);
+}
+
+.status {
+  justify-self: start;
+  padding: 0.3rem 0.55rem;
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.explore {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.inPlace {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.confirm {
+  background: var(--amber-tint);
+  color: var(--amber);
+}
+
+.points {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.more {
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+.highlight {
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  background: var(--green-tint);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+}
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.4rem;
+  max-width: 70ch;
+}
+
+.steps li::marker {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.call {
+  padding: clamp(1.25rem, 1rem + 2vw, 2rem);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  scroll-margin-top: 6rem;
+}
+
+.foot {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.clear {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--slate);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .two,
+  .cards,
+  .routes {
+    grid-template-columns: 1fr;
+  }
+
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Print / PDF: plain block flow, because grids do not split cleanly across pages */
+@media print {
+  .report {
+    padding: 0;
+  }
+
+  .report .page {
+    width: auto;
+    max-width: none;
+    padding: 0 1px 0 0;
+  }
+
+  .page,
+  .head,
+  .block,
+  .two,
+  .cards,
+  .routes,
+  .foot,
+  .tableWrap {
+    display: block;
+  }
+
+  .page > * + * {
+    margin-top: 1.75rem;
+  }
+
+  .head > * + *,
+  .block > * + *,
+  .two > * + *,
+  .cards > * + *,
+  .routes > * + *,
+  .foot > * + *,
+  .tableWrap > * + * {
+    margin-top: 0.85rem;
+  }
+
+  .printBrand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+  }
+
+  .printBrand svg {
+    height: 22px;
+    width: auto;
+  }
+
+  .facts > div {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .panel,
+  .cardItem,
+  .route,
+  .table tr,
+  .steps li,
+  .points li {
+    break-inside: avoid;
+  }
+
+  .block h2,
+  .foot h2,
+  .table caption {
+    break-after: avoid;
+  }
+}

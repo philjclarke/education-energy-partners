@@ -1,14 +1,15 @@
 "use server";
 
 import { headers } from "next/headers";
+import { EMAIL_PATTERN as EMAIL, MIN_FILL_MS, rateLimited, sendMail } from "@/lib/email";
 
 /**
  * Handles the three site forms (education enquiry, partner enquiry, alerts sign-up).
  * All three email one configurable mailbox (FORM_RECIPIENT_EMAIL) with a clear subject prefix.
  * Email-only by design: nothing is stored, and no personal data is logged.
  *
- * Sending uses Resend's HTTP API when RESEND_API_KEY and FORM_FROM_EMAIL are set.
- * Without them the form returns a clear "not connected yet" error rather than pretending to send.
+ * Sending is in lib/email.ts. If email is not configured the form returns a clear
+ * "not connected yet" error rather than pretending to send.
  */
 
 export type FormKind = "education" | "partner" | "alerts";
@@ -23,20 +24,8 @@ export type FormState = {
 };
 
 const LIMITS = { short: 200, long: 5000 };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ORG_TYPES = ["Funding provider", "Technology manufacturer", "Installation or delivery", "Other"];
 const TOPICS = ["Funding and PPAs", "DfE guidance", "Procurement", "Technology"];
-const MIN_FILL_MS = 1500;
-
-// Best-effort rate limit per server instance (serverless instances do not share memory).
-const recent = new Map<string, number[]>();
-function rateLimited(key: string) {
-  const now = Date.now();
-  const hits = (recent.get(key) ?? []).filter((t) => now - t < 10 * 60_000);
-  hits.push(now);
-  recent.set(key, hits);
-  return hits.length > 5;
-}
 
 const text = (fd: FormData, name: string) => String(fd.get(name) ?? "").trim();
 
@@ -121,42 +110,15 @@ export async function submitForm(kind: FormKind, _prev: FormState, fd: FormData)
     return { status: "error", message: "There is a problem with your submission", errors, values };
   }
 
-  const to = process.env.FORM_RECIPIENT_EMAIL;
-  const key = process.env.RESEND_API_KEY;
-  const fromAddress = process.env.FORM_FROM_EMAIL;
-  if (!to || !key || !fromAddress) {
-    console.error(`[forms] ${kind}: email sending is not configured`);
-    return {
-      status: "error",
-      message: "Sorry, our online form is not connected yet, so your message was not sent. Please try again later.",
-      values,
-    };
-  }
-
-  const body = lines
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}:\n${v}`)
-    .join("\n\n");
   const replyTo = lines.find(([k]) => k === "Email" || k === "Business email")?.[1];
-
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: fromAddress, to: [to], subject, text: body, reply_to: replyTo }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (res.ok) return { status: "success" };
-      if (res.status < 500) break;
-    } catch {
-      // network error or timeout: retry once
-    }
-  }
-  console.error(`[forms] ${kind}: email provider did not accept the message`);
+  const result = await sendMail({ subject, lines, replyTo, tag: kind });
+  if (result === "sent") return { status: "success" };
   return {
     status: "error",
-    message: "Sorry, we could not send your message just now. Please try again in a few minutes.",
+    message:
+      result === "unconfigured"
+        ? "Sorry, our online form is not connected yet, so your message was not sent. Please try again later."
+        : "Sorry, we could not send your message just now. Please try again in a few minutes.",
     values,
   };
 }

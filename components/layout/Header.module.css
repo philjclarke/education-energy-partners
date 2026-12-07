@@ -193,7 +193,22 @@
   padding-top: 1.25rem;
 }
 
-@media (max-width: 1180px) {
+/* Laptop widths: tighten spacing so the logo, menu and both actions fit */
+@media (max-width: 1340px) {
+  .bar {
+    gap: 1rem;
+  }
+
+  .nav a {
+    padding: 0 0.45rem;
+  }
+
+  .actions {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 1250px) {
   .partnerLink {
     display: none;
   }
@@ -203,7 +218,7 @@
   }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .nav,
   .actions {
     display: none;

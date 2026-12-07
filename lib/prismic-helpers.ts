@@ -5,6 +5,9 @@ import type { Cta } from "@/components/sections/Hero";
  * Editors enter links to this site as full URLs (Prismic web links must be absolute).
  * Strip our own origin so they render as fast client-side links.
  */
+/** The site's public address. Change this (and metadataBase in app/layout.tsx) when the domain changes. */
+export const SITE_URL = "https://education-energy-partners.vercel.app";
+
 const SITE_ORIGINS = [
   "https://education-energy-partners.vercel.app",
   "https://educationenergypartners.co.uk",

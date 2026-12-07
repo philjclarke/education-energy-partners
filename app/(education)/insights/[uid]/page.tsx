@@ -9,7 +9,7 @@ import { ArticleGrid } from "@/components/insights/ArticleCard";
 import { Tag } from "@/components/ui/Tag";
 import { categoryOf, readingTime, toSummary } from "@/lib/articles";
 import { getArticle, getArticles, PLACEHOLDER, seo } from "@/lib/pages";
-import { toHref, ukDate } from "@/lib/prismic-helpers";
+import { SITE_URL, toHref, ukDate } from "@/lib/prismic-helpers";
 import styles from "./article.module.css";
 
 /** Knowledge hub article. All content comes from the Prismic "Article" document. */
@@ -26,8 +26,35 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[uid]
   const isPolicy = category?.uid === "policy-and-procurement";
   const sources = d.sources.filter((s) => isFilled.link(s.url));
 
+  // Structured data for search engines: the article itself and its breadcrumb trail.
+  const url = `${SITE_URL}/insights/${article.uid}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: asText(d.title),
+      description: d.excerpt ?? undefined,
+      datePublished: d.published_date ?? undefined,
+      dateModified: d.reviewed_date ?? d.published_date ?? undefined,
+      author: { "@type": "Organization", name: d.author || "EEP Editorial Team" },
+      publisher: { "@type": "Organization", name: "Education Energy Partners", url: SITE_URL },
+      mainEntityOfPage: url,
+      articleSection: category?.name,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { name: "Insights", item: `${SITE_URL}/insights` },
+        ...(category ? [{ name: category.name, item: `${SITE_URL}/insights/category/${category.uid}` }] : []),
+        { name: asText(d.title), item: url },
+      ].map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
+    },
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <article className={styles.article}>
         <header className={styles.header}>
           <div className={`container ${styles.headInner}`}>

@@ -1456,6 +1456,26 @@ export interface FundingMatrixSliceDefaultPrimaryRoutesItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	review: prismic.KeyTextField;
+	
+	/**
+	 * Ongoing cost field in *Funding Matrix → Default → Primary → Funding routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.default.primary.routes[].recurring
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	recurring: prismic.KeyTextField;
+	
+	/**
+	 * Term field in *Funding Matrix → Default → Primary → Funding routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.default.primary.routes[].term
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	term: prismic.KeyTextField;
 }
 
 /**

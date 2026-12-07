@@ -11,8 +11,8 @@
   --green: #14775d;
   --green-hover: #0f6650;
   --green-tint: #e1f0ea;
-  /* Exact green from the EEP logo artwork (first E) */
-  --logo-green: #2d775d;
+  /* Green for the first E of the logo; matches the site green */
+  --logo-green: var(--green);
   --signal: #5ccb9f;
   --signal-hover: #7ad8b3;
   --paper: #f6f8f6;
@@ -222,5 +222,29 @@ svg {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Print (used for the assessment report's "Download PDF") */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  body > header,
+  body > footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

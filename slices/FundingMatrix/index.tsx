@@ -19,6 +19,8 @@ export default function FundingMatrix({ slice }: FundingMatrixProps) {
           upfront: r.upfront ?? "",
           ownership: r.ownership ?? "",
           maintenance: r.maintenance ?? "",
+          recurring: opt(r.recurring),
+          term: opt(r.term),
           review: r.review ?? "",
         }))}
         footnote={

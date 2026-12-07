@@ -7,6 +7,9 @@ export type FundingRoute = {
   upfront: string;
   ownership: string;
   maintenance: string;
+  /** Optional extra columns: shown only when at least one route has a value. */
+  recurring?: string;
+  term?: string;
   review: string;
 };
 
@@ -30,9 +33,12 @@ export function FundingMatrix({
   routes: FundingRoute[];
   footnote: string;
 }) {
+  const showRecurring = routes.some((r) => r.recurring);
+  const showTerm = routes.some((r) => r.term);
+  const wide = showRecurring || showTerm;
   return (
     <section className={`section on-navy ${styles.funding}`} aria-labelledby="funding-heading">
-      <div className={`container ${styles.grid}`}>
+      <div className={`container ${styles.grid} ${wide ? styles.stacked : ""}`}>
         <div className={styles.copy}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 id="funding-heading" className="h2">
@@ -54,7 +60,9 @@ export function FundingMatrix({
                 <th scope="col">Route</th>
                 <th scope="col">Upfront capital</th>
                 <th scope="col">Equipment owned by</th>
+                {showRecurring && <th scope="col">Ongoing cost</th>}
                 <th scope="col">Maintenance</th>
+                {showTerm && <th scope="col">Term</th>}
               </tr>
             </thead>
             <tbody>
@@ -66,7 +74,9 @@ export function FundingMatrix({
                   </th>
                   <td data-label="Upfront capital">{r.upfront}</td>
                   <td data-label="Equipment owned by">{r.ownership}</td>
+                  {showRecurring && <td data-label="Ongoing cost">{r.recurring}</td>}
                   <td data-label="Maintenance">{r.maintenance}</td>
+                  {showTerm && <td data-label="Term">{r.term}</td>}
                 </tr>
               ))}
             </tbody>

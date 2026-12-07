@@ -68,6 +68,18 @@
                   "label": "What to review"
                 },
                 "type": "Text"
+              },
+              "recurring": {
+                "config": {
+                  "label": "Ongoing cost"
+                },
+                "type": "Text"
+              },
+              "term": {
+                "config": {
+                  "label": "Term"
+                },
+                "type": "Text"
               }
             },
             "label": "Funding routes"

@@ -18,7 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: page.data.meta_title ?? "Education Energy Partners" },
     description: page.data.meta_description ?? undefined,
-    openGraph: page.data.meta_image.url ? { images: [{ url: page.data.meta_image.url }] } : undefined,
+    openGraph: {
+      images: [page.data.meta_image.url ? { url: page.data.meta_image.url } : { url: "/opengraph-image", width: 1200, height: 630 }],
+    },
   };
 }
 

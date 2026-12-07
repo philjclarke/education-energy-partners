@@ -139,7 +139,8 @@ export function seo(doc: SeoDoc, fallback: string, type: "website" | "article" =
       title,
       description: meta_description ?? undefined,
       url: doc.url ?? undefined,
-      images: meta_image?.url ? [{ url: meta_image.url }] : undefined,
+      // Falls back to the site-wide share image (app/opengraph-image.tsx).
+      images: [meta_image?.url ? { url: meta_image.url } : { url: "/opengraph-image", width: 1200, height: 630 }],
     },
   };
 }
