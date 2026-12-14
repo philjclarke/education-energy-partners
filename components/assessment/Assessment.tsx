@@ -55,6 +55,9 @@ export function Assessment() {
   const started = useRef(0);
   const trapRef = useRef<HTMLInputElement>(null);
   const [analysis, setAnalysis] = useState<{ state: AssessmentState; ready: boolean } | null>(null);
+  // Next keeps this page's state when the visitor moves to the report. Drop the progress panel as the page is
+  // hidden, so coming back (e.g. "Start the Assessment") shows the form, not a replay of the panel.
+  useEffect(() => () => setAnalysis(null), []);
 
   const steps = stepsFor(s.orgType);
   const step = Math.min(s.step, steps.length - 1);
