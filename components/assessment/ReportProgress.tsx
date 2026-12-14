@@ -40,7 +40,7 @@ function stagesFor(s: AssessmentState): Stage[] {
       ms: 1600,
     },
     { label: "Comparing funding routes", detail: "Power purchase agreement, lease or finance, and outright purchase", ms: 1400 },
-    { label: "Preparing your report", detail: "Writing up next steps and the questions to confirm", ms: 1100 },
+    { label: "Preparing your report", detail: "Writing up next steps and the questions to confirm", ms: 4100 },
   ];
 }
 
