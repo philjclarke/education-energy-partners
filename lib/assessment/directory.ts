@@ -49,6 +49,7 @@ const SCHOOLS: SchoolRecord[] = [
   school("900303", "St Aldric's Church of England Primary School", "Primary", "Marlowe Green", "XA3 9CD"),
   school("900304", "Marlowe Green High School", "Secondary", "Marlowe Green", "XA3 4EF"),
   school("900305", "Brackenridge Alternative Provision School", "Alternative provision", "Ashbrook", "XA1 7GH"),
+  school("900306", "Riverside School", "Primary", "Linden Hollow", "XA2 4JK"),
 ];
 
 const TRUSTS: TrustRecord[] = [

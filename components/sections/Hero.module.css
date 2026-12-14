@@ -95,6 +95,10 @@
   .photo {
     min-height: 420px;
   }
+
+  .desktopOnly {
+    display: none;
+  }
 }
 
 /* Text-only hero: inner pages without a photograph */

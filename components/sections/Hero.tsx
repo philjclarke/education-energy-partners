@@ -23,6 +23,7 @@ export function Hero({
   overlay,
   aside,
   badge,
+  mediaDesktopOnly = false,
 }: {
   tone?: "light" | "dark";
   eyebrow?: string;
@@ -38,6 +39,8 @@ export function Hero({
   aside?: ReactNode;
   /** Small status chip above the heading, e.g. "Policy checked: 22 November 2026". */
   badge?: ReactNode;
+  /** Hide the photo on phones and small tablets, where it would push the content down. */
+  mediaDesktopOnly?: boolean;
 }) {
   const dark = tone === "dark";
   const hasMedia = Boolean(aside || image || photoBrief);
@@ -77,7 +80,7 @@ export function Hero({
         </div>
 
         {hasMedia && (
-          <div className={styles.media}>
+          <div className={`${styles.media} ${mediaDesktopOnly ? styles.desktopOnly : ""}`}>
             {aside ??
               (image ? (
                 <div className={styles.photo + " " + styles.realPhoto}>
