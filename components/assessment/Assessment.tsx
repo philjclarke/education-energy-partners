@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { submitAssessment } from "@/app/actions/assessment";
-import { resetAssessment, updateAssessment, useAssessment, useHydrated } from "@/lib/assessment/store";
+import { updateAssessment, useAssessment, useHydrated } from "@/lib/assessment/store";
 import {
   BILLING_PERIODS,
+  EMPTY_STATE,
   OBJECTIVES,
   ORG_TYPES,
   SPEND_RANGES,
@@ -228,8 +229,12 @@ export function Assessment() {
               type="button"
               className={styles.reset}
               onClick={() => {
-                resetAssessment();
+                // Keep the organisation (and chosen academies or campuses); clear every other answer and any report.
+                // "Change" on step 1 picks a different organisation; the report page can wipe everything.
+                const { orgType, org, source, sites, selected } = s;
+                updateAssessment({ ...EMPTY_STATE, orgType, org, source, sites, selected });
                 setProblem(null);
+                window.scrollTo({ top: 0 });
               }}
             >
               Clear my answers

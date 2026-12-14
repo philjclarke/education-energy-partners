@@ -32,7 +32,8 @@ const TOP = 8;
 const BASE = 118;
 const SLOT = W / 48;
 const BAR = 7;
-const y = (v: number) => BASE - v * (BASE - TOP);
+// Rounded so the server and browser produce identical numbers (otherwise the last decimals can differ and React warns).
+const y = (v: number) => Math.round((BASE - v * (BASE - TOP)) * 100) / 100;
 
 export function EnergyDayChart() {
   const [withSolar, setWithSolar] = useState(true);
@@ -72,12 +73,12 @@ export function EnergyDayChart() {
           const x = i * SLOT + (SLOT - BAR) / 2;
           return (
             <g key={i}>
-              <rect x={x} y={gridTop} width={BAR} height={BASE - gridTop} rx="1" className={styles.grid} />
+              <rect x={x} y={gridTop} width={BAR} height={Math.round((BASE - gridTop) * 100) / 100} rx="1" className={styles.grid} />
               <rect
                 x={x}
                 y={demandTop}
                 width={BAR}
-                height={Math.max(0, gridTop - demandTop)}
+                height={Math.max(0, Math.round((gridTop - demandTop) * 100) / 100)}
                 rx="1"
                 className={styles.solar}
               />

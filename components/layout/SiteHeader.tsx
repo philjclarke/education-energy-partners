@@ -45,14 +45,17 @@ export function SiteHeader({ variant = "education" }: { variant?: "education" | 
   return (
     <header className={`${styles.header} ${isPartner ? styles.partner : ""}`}>
       <div className={`container ${styles.bar}`}>
-        <Link
-          href={isPartner ? "/partners" : "/"}
-          className={styles.home}
-          aria-label={isPartner ? "Education Energy Partners: partner home" : "Education Energy Partners: home"}
-        >
-          <Logo tone={isPartner ? "light" : "dark"} />
-          {isPartner && <span className={styles.audience}>For partners</span>}
-        </Link>
+        {/* The logo always returns to the main education site; on partner pages "For partners" returns to the partner home. */}
+        <div className={styles.home}>
+          <Link href="/" className={styles.logoLink} aria-label="Education Energy Partners: home">
+            <Logo tone={isPartner ? "light" : "dark"} />
+          </Link>
+          {isPartner && (
+            <Link href="/partners" className={styles.audience}>
+              For partners
+            </Link>
+          )}
+        </div>
 
         <nav className={styles.nav} aria-label="Main">
           <ul>

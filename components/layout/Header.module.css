@@ -31,7 +31,15 @@
   flex: none;
 }
 
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
 .audience {
+  text-decoration: none;
   font-stretch: var(--narrow);
   font-weight: 650;
   font-size: 0.75rem;
