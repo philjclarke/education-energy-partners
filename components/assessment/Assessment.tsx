@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { submitAssessment } from "@/app/actions/assessment";
 import { updateAssessment, useAssessment, useHydrated } from "@/lib/assessment/store";
 import {
@@ -21,6 +21,7 @@ import {
   type YesNoUnsure,
 } from "@/lib/assessment/types";
 import { Tag } from "@/components/ui/Tag";
+import { ReportProgress } from "./ReportProgress";
 import f from "@/components/forms/ContactForm.module.css";
 import styles from "./Assessment.module.css";
 
@@ -53,6 +54,7 @@ export function Assessment() {
   const moved = useRef(false);
   const started = useRef(0);
   const trapRef = useRef<HTMLInputElement>(null);
+  const [analysis, setAnalysis] = useState<{ state: AssessmentState; ready: boolean } | null>(null);
 
   const steps = stepsFor(s.orgType);
   const step = Math.min(s.step, steps.length - 1);
@@ -123,6 +125,8 @@ export function Assessment() {
       return;
     }
     setProblem(null);
+    // The progress modal runs alongside the real submission and moves on to the report when both are finished.
+    setAnalysis({ state: s, ready: false });
     startTransition(async () => {
       let result;
       try {
@@ -132,12 +136,15 @@ export function Assessment() {
       }
       if (result.ok) {
         updateAssessment({ ref: result.ref, createdAt: result.createdAt, callRequested: false });
-        router.push("/energy-assessment/report");
+        setAnalysis((a) => (a ? { ...a, ready: true } : a));
       } else {
+        setAnalysis(null);
         setServerError(result.message, result.errors);
       }
     });
   };
+
+  const openReport = useCallback(() => router.push("/energy-assessment/report"), [router]);
 
   const id = (name: string) => `${uid}-${name}`;
   const ctx: StepProps = { s, errors, id };
@@ -246,6 +253,8 @@ export function Assessment() {
           Your answers are kept in this browser tab only until you create your report, and are cleared when you close
           it. The report identifies areas to explore. It is not a binding quote or verified savings forecast.
         </p>
+
+        {analysis && <ReportProgress state={analysis.state} ready={analysis.ready} onComplete={openReport} />}
       </div>
     </section>
   );
