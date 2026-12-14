@@ -135,7 +135,8 @@ export function Report() {
           <a href="#request-a-call" className={styles.jump}>
             Request a Call
           </a>
-          <Link href="/energy-assessment" className={styles.jump}>
+          {/* Back to step 1 with every answer kept; the wizard otherwise reopens on the last step. */}
+          <Link href="/energy-assessment" className={styles.jump} onClick={() => updateAssessment({ step: 0 })}>
             Change my answers
           </Link>
           <p className={styles.hint}>To save a PDF, choose “Save as PDF” in the print window that opens.</p>

@@ -16,11 +16,11 @@ export const metadata: Metadata = {
  * for another asset's (id, url, size and alt text from the media library).
  */
 const HERO_PHOTO: ImageField = {
-  id: "Qyw0Qx0Pns8WY1pa",
-  url: "https://images.prismic.io/0c7c6562/Qyw0Qx0Pns8WY1pa_placeholder-school-building.jpg?auto=format,compress",
-  alt: "Brick school building framed by trees",
-  copyright: "Placeholder photo: Goodrich Kingrey / Unsplash",
-  dimensions: { width: 1800, height: 1227 },
+  id: "2BEsOHnIwsfXmx3W",
+  url: "https://images.prismic.io/0c7c6562/2BEsOHnIwsfXmx3W_placeholder-solar-engineer-roof.jpg?auto=format,compress",
+  alt: "Engineer in a hard hat fixing solar panels on a large roof",
+  copyright: "Placeholder photo: Siwawut Phoophinyo / Unsplash",
+  dimensions: { width: 1800, height: 1200 },
   edit: { x: 0, y: 0, zoom: 1, background: "transparent" },
 };
 
