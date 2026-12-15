@@ -34,7 +34,7 @@ export function toSummary(article: ArticleDocument): ArticleSummary {
     title: asText(article.data.title),
     excerpt: article.data.excerpt ?? "",
     category: categoryOf(article),
-    date: ukDate(article.data.reviewed_date ?? article.data.published_date),
+    date: ukDate(article.data.published_date),
     readingTime: readingTime(article),
     featured: Boolean(article.data.featured),
   };

@@ -18,8 +18,8 @@ export function ArticleCard({ article, headingLevel = 3 }: { article: ArticleSum
       </H>
       <p className={styles.excerpt}>{article.excerpt}</p>
       <p className={styles.meta}>
-        <span>Reviewed {article.date}</span>
-        <span aria-hidden="true">·</span>
+        {article.date && <span>Published {article.date}</span>}
+        {article.date && <span aria-hidden="true">·</span>}
         <span>{article.readingTime}</span>
       </p>
     </article>
