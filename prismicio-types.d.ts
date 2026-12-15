@@ -681,6 +681,16 @@ export interface ArticleListSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
 	limit: prismic.NumberField;
+	
+	/**
+	 * Lead article (optional, shown first) field in *Article List → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: article_list.default.primary.lead_article
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	lead_article: prismic.ContentRelationshipField<"article">;
 }
 
 /**

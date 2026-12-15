@@ -52,6 +52,16 @@
             "min": 1
           },
           "type": "Number"
+        },
+        "lead_article": {
+          "config": {
+            "customtypes": [
+              "article"
+            ],
+            "label": "Lead article (optional, shown first)",
+            "select": "document"
+          },
+          "type": "Link"
         }
       },
       "version": ""

@@ -11,7 +11,7 @@ import type { SliceContext } from "@/lib/pages";
 export type ArticleListProps = SliceComponentProps<Content.ArticleListSlice, SliceContext>;
 
 /**
- * Lists knowledge hub articles, newest first.
+ * Lists knowledge hub articles, newest first, after the lead article if one is chosen.
  * With filters on, readers can search and pick a topic; otherwise it is a short "further reading" row.
  */
 export default async function ArticleList({ slice, context }: ArticleListProps) {
@@ -19,7 +19,13 @@ export default async function ArticleList({ slice, context }: ArticleListProps) 
   const categoryId = isFilled.contentRelationship(p.category) ? p.category.id : undefined;
   const all = await getArticles(context?.previewRef, categoryId);
   // On the full hub (filters on), featured articles lead; short "further reading" rows stay newest first.
-  const ordered = p.show_filters ? [...all].sort((x, y) => Number(y.data.featured) - Number(x.data.featured)) : all;
+  const sorted = p.show_filters ? [...all].sort((x, y) => Number(y.data.featured) - Number(x.data.featured)) : all;
+  // An editor can choose the article shown first, even one from another category.
+  const leadId = isFilled.contentRelationship(p.lead_article) ? p.lead_article.id : undefined;
+  const lead = leadId
+    ? (all.find((a) => a.id === leadId) ?? (await getArticles(context?.previewRef)).find((a) => a.id === leadId))
+    : undefined;
+  const ordered = lead ? [lead, ...sorted.filter((a) => a.id !== lead.id)] : sorted;
   const articles = (p.limit ? ordered.slice(0, p.limit) : ordered).map(toSummary);
   if (!articles.length) return null;
 
