@@ -1479,6 +1479,126 @@ export interface FundingMatrixSliceDefaultPrimaryRoutesItem {
 }
 
 /**
+ * Item in *Funding Matrix → Detailed comparison → Primary → Routes (columns, exactly three)*
+ */
+export interface FundingMatrixSliceDetailedPrimaryRoutesItem {
+	/**
+	 * Route name field in *Funding Matrix → Detailed comparison → Primary → Routes (columns, exactly three)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.routes[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Worth exploring when field in *Funding Matrix → Detailed comparison → Primary → Routes (columns, exactly three)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.routes[].summary
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	summary: prismic.KeyTextField;
+	
+	/**
+	 * Link field in *Funding Matrix → Detailed comparison → Primary → Routes (columns, exactly three)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.routes[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+ */
+export interface FundingMatrixSliceDetailedPrimaryRowsItem {
+	/**
+	 * Starts a new area (adds a heavier line; name read by screen readers only) field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].section
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	section: prismic.KeyTextField;
+	
+	/**
+	 * What is being compared field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].criterion
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	criterion: prismic.KeyTextField;
+	
+	/**
+	 * Route 1: mark field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].mark_1
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	mark_1: prismic.SelectField<"yes" | "depends" | "no">;
+	
+	/**
+	 * Route 1: explanation field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].text_1
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text_1: prismic.KeyTextField;
+	
+	/**
+	 * Route 2: mark field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].mark_2
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	mark_2: prismic.SelectField<"yes" | "depends" | "no">;
+	
+	/**
+	 * Route 2: explanation field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].text_2
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text_2: prismic.KeyTextField;
+	
+	/**
+	 * Route 3: mark field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].mark_3
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	mark_3: prismic.SelectField<"yes" | "depends" | "no">;
+	
+	/**
+	 * Route 3: explanation field in *Funding Matrix → Detailed comparison → Primary → Comparison rows*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[].text_3
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text_3: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *Funding Matrix → Default → Primary*
  */
 export interface FundingMatrixSliceDefaultPrimary {
@@ -1553,9 +1673,83 @@ export interface FundingMatrixSliceDefaultPrimary {
 export type FundingMatrixSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FundingMatrixSliceDefaultPrimary>, never>;
 
 /**
+ * Primary content in *Funding Matrix → Detailed comparison → Primary*
+ */
+export interface FundingMatrixSliceDetailedPrimary {
+	/**
+	 * Eyebrow field in *Funding Matrix → Detailed comparison → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Funding Matrix → Detailed comparison → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Copy field in *Funding Matrix → Detailed comparison → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.body
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	body: prismic.KeyTextField;
+	
+	/**
+	 * Routes (columns, exactly three) field in *Funding Matrix → Detailed comparison → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.routes[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	routes: prismic.GroupField<Simplify<FundingMatrixSliceDetailedPrimaryRoutesItem>>;
+	
+	/**
+	 * Comparison rows field in *Funding Matrix → Detailed comparison → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.rows[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	rows: prismic.GroupField<Simplify<FundingMatrixSliceDetailedPrimaryRowsItem>>;
+	
+	/**
+	 * Footnote (keep: terms vary, no guarantee) field in *Funding Matrix → Detailed comparison → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: funding_matrix.detailed.primary.footnote
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	footnote: prismic.KeyTextField;
+}
+
+/**
+ * Detailed comparison variation for Funding Matrix Slice
+ *
+ * - **API ID**: `detailed`
+ * - **Description**: Detailed comparison
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FundingMatrixSliceDetailed = prismic.SharedSliceVariation<"detailed", Simplify<FundingMatrixSliceDetailedPrimary>, never>;
+
+/**
  * Slice variation for *Funding Matrix*
  */
-type FundingMatrixSliceVariation = FundingMatrixSliceDefault
+type FundingMatrixSliceVariation = FundingMatrixSliceDefault | FundingMatrixSliceDetailed
 
 /**
  * Funding Matrix Shared Slice
@@ -2414,8 +2608,12 @@ declare module "@prismicio/client" {
 			FundingMatrixSlice,
 			FundingMatrixSliceDefaultPrimaryRoutesItem,
 			FundingMatrixSliceDefaultPrimary,
+			FundingMatrixSliceDetailedPrimaryRoutesItem,
+			FundingMatrixSliceDetailedPrimaryRowsItem,
+			FundingMatrixSliceDetailedPrimary,
 			FundingMatrixSliceVariation,
 			FundingMatrixSliceDefault,
+			FundingMatrixSliceDetailed,
 			HeroSlice,
 			HeroSliceDefaultPrimary,
 			HeroSlicePartnerDiagramPrimaryPartnersItem,

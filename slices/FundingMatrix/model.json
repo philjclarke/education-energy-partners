@@ -94,6 +94,140 @@
         }
       },
       "version": ""
+    },
+    {
+      "description": "Detailed comparison",
+      "docURL": "",
+      "id": "detailed",
+      "imageUrl": "",
+      "name": "Detailed comparison",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "label": "Copy"
+          },
+          "type": "Text"
+        },
+        "routes": {
+          "config": {
+            "fields": {
+              "name": {
+                "config": {
+                  "label": "Route name"
+                },
+                "type": "Text"
+              },
+              "summary": {
+                "config": {
+                  "label": "Worth exploring when"
+                },
+                "type": "Text"
+              },
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Routes (columns, exactly three)"
+          },
+          "type": "Group"
+        },
+        "rows": {
+          "config": {
+            "fields": {
+              "section": {
+                "config": {
+                  "label": "Starts a new area (adds a heavier line; name read by screen readers only)"
+                },
+                "type": "Text"
+              },
+              "criterion": {
+                "config": {
+                  "label": "What is being compared"
+                },
+                "type": "Text"
+              },
+              "mark_1": {
+                "config": {
+                  "label": "Route 1: mark",
+                  "options": [
+                    "yes",
+                    "depends",
+                    "no"
+                  ]
+                },
+                "type": "Select"
+              },
+              "text_1": {
+                "config": {
+                  "label": "Route 1: explanation"
+                },
+                "type": "Text"
+              },
+              "mark_2": {
+                "config": {
+                  "label": "Route 2: mark",
+                  "options": [
+                    "yes",
+                    "depends",
+                    "no"
+                  ]
+                },
+                "type": "Select"
+              },
+              "text_2": {
+                "config": {
+                  "label": "Route 2: explanation"
+                },
+                "type": "Text"
+              },
+              "mark_3": {
+                "config": {
+                  "label": "Route 3: mark",
+                  "options": [
+                    "yes",
+                    "depends",
+                    "no"
+                  ]
+                },
+                "type": "Select"
+              },
+              "text_3": {
+                "config": {
+                  "label": "Route 3: explanation"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Comparison rows"
+          },
+          "type": "Group"
+        },
+        "footnote": {
+          "config": {
+            "label": "Footnote (keep: terms vary, no guarantee)"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
     }
   ]
 }
