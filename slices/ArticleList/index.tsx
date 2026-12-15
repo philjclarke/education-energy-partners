@@ -28,8 +28,6 @@ export default async function ArticleList({ slice, context }: ArticleListProps) 
     const c = categoryOf(a);
     if (c) categories.set(c.uid, c.name);
   }
-  const showAllLink = !p.show_filters && all.length > articles.length;
-  const categoryUid = categoryId ? categoryOf(all[0])?.uid : undefined;
 
   return (
     <section className="section" data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
@@ -47,11 +45,8 @@ export default async function ArticleList({ slice, context }: ArticleListProps) 
         ) : (
           <ArticleGrid articles={articles} />
         )}
-        {(showAllLink || !p.show_filters) && (
-          <TextLink href={categoryUid ? `/insights/category/${categoryUid}` : "/insights"}>
-            {categoryUid ? "More on this topic" : "All insights"}
-          </TextLink>
-        )}
+        {/* Links to the whole hub: a single category holds only three or four articles, most already shown here. */}
+        {!p.show_filters && <TextLink href="/insights">See all insights</TextLink>}
       </div>
     </section>
   );
